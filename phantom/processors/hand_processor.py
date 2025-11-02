@@ -212,12 +212,20 @@ class HandBaseProcessor(BaseProcessor):
         Returns:
             HandFrame object containing pose data or empty frame if quality is poor
         """
+        # Scale down the bounding box to avoid edge issues
+        center = (bbox[:2] + bbox[2:]) / 2
+        size = (bbox[2:] - bbox[:2]) * 0.95
+        bbox[:2] = center - size / 2
+        bbox[2:] = center + size / 2
+        
         try:
             # Apply HaMeR pose estimation within bounding box
             processed_data = self._process_image_with_hamer(img_rgb, bbox[None,...], hand_side, img_idx, view=view)
 
             # Quality check: reject poses where keypoints are too close to image edges
-            if self.are_kpts_too_close_to_margin(processed_data["kpts_2d"], self.W, self.H, margin=5, threshold=0.1):
+            # Relaxed parameters: margin=10px (was 5), threshold=0.4 (was 0.1)
+            # This allows hands near edges to be processed, improving coverage
+            if self.are_kpts_too_close_to_margin(processed_data["kpts_2d"], self.W, self.H, margin=10, threshold=0.4):
                 logger.error(f"Error processing frame {img_idx}: Edge hand")
                 return HandFrame.create_empty_frame(
                     frame_idx=img_idx,

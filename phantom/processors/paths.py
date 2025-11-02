@@ -14,6 +14,7 @@ class Paths:
     """Data class containing all file paths used by processors."""
     data_path: Path
     robot_name: str = "franka"
+    video_path: Optional[Path] = None
 
     def __post_init__(self):
         """Compute derived paths based on base paths."""
@@ -26,7 +27,10 @@ class Paths:
             raise FileNotFoundError(f"Data path does not exist: {self.data_path}")
             
         # Videos
-        self.video_left = self.data_path / "video_L.mp4"
+        if self.video_path and self.video_path.exists():
+            self.video_left = self.video_path
+        else:
+            self.video_left = self.data_path / "video_L.mp4"
         self.video_right = self.data_path / "video_R.mp4"
         self.video_rgb_imgs = self.data_path / "video_rgb_imgs.mkv"
 

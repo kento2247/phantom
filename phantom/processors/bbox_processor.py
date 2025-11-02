@@ -282,20 +282,51 @@ class BBoxProcessor(BaseProcessor):
         if len(bboxes) == 0:
             return
             
-        # Always select the bounding box with the highest score
-        best_idx = np.argmax(scores)
-        best_bbox = bboxes[best_idx]
-        best_bbox_ctr = get_bbox_center(best_bbox)
-        
-        # Assign hand type directly based on self.target_hand
-        if self.target_hand == "left":
-            detection_arrays['left_bboxes'][idx] = best_bbox
-            detection_arrays['left_bboxes_ctr'][idx] = best_bbox_ctr
-            detection_arrays['left_hand_detected'][idx] = True
-        elif self.target_hand == "right":
-            detection_arrays['right_bboxes'][idx] = best_bbox
-            detection_arrays['right_bboxes_ctr'][idx] = best_bbox_ctr
-            detection_arrays['right_hand_detected'][idx] = True
+        if self.target_hand == "both":
+            # Sort detections by confidence score in descending order
+            sorted_score_indices = np.argsort(scores)[::-1]
+            
+            left_found = False
+            right_found = False
+
+            # Iterate through detected boxes and assign to left/right based on position
+            for i in sorted_score_indices:
+                bbox = bboxes[i]
+                bbox_ctr = get_bbox_center(bbox)
+                
+                # Classify as left or right based on horizontal position
+                if bbox_ctr[0] < self.center:  # Left side of image
+                    if not left_found:
+                        detection_arrays['left_bboxes'][idx] = bbox
+                        detection_arrays['left_bboxes_ctr'][idx] = bbox_ctr
+                        detection_arrays['left_hand_detected'][idx] = True
+                        left_found = True
+                else:  # Right side of image
+                    if not right_found:
+                        detection_arrays['right_bboxes'][idx] = bbox
+                        detection_arrays['right_bboxes_ctr'][idx] = bbox_ctr
+                        detection_arrays['right_hand_detected'][idx] = True
+                        right_found = True
+                
+                # Stop if both hands have been found
+                if left_found and right_found:
+                    break
+        else:
+            # Original logic for single-hand processing
+            # Always select the bounding box with the highest score
+            best_idx = np.argmax(scores)
+            best_bbox = bboxes[best_idx]
+            best_bbox_ctr = get_bbox_center(best_bbox)
+            
+            # Assign hand type directly based on self.target_hand
+            if self.target_hand == "left":
+                detection_arrays['left_bboxes'][idx] = best_bbox
+                detection_arrays['left_bboxes_ctr'][idx] = best_bbox_ctr
+                detection_arrays['left_hand_detected'][idx] = True
+            elif self.target_hand == "right":
+                detection_arrays['right_bboxes'][idx] = best_bbox
+                detection_arrays['right_bboxes_ctr'][idx] = best_bbox_ctr
+                detection_arrays['right_hand_detected'][idx] = True
      
 
     # ============================================================================

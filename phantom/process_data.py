@@ -4,6 +4,7 @@ from tqdm import tqdm
 from joblib import Parallel, delayed  # type: ignore
 import hydra
 from omegaconf import DictConfig
+from pathlib import Path
 
 from phantom.processors.base_processor import BaseProcessor
 
@@ -44,9 +45,24 @@ PROCESSING_ORDER_EPIC = [
     "robot_inpaint",
 ]
 
+PROCESSING_ORDER_RGB_ONLY = [
+    "bbox",
+    "hand2d",
+    "arm_segmentation",
+    "action",
+    "smoothing",
+    "hand_inpaint",
+    "robot_inpaint",
+]
+
 def process_one_demo(data_sub_folder: str, cfg: DictConfig, processor_classes: dict) -> None:
-    # Choose processing order based on epic flag
-    processing_order = PROCESSING_ORDER_EPIC if cfg.epic else PROCESSING_ORDER
+    # Choose processing order based on dataset type
+    if getattr(cfg, 'rgb_only', False):
+        processing_order = PROCESSING_ORDER_RGB_ONLY
+    elif cfg.epic:
+        processing_order = PROCESSING_ORDER_EPIC
+    else:
+        processing_order = PROCESSING_ORDER
     
     # Handle both string and list modes
     if isinstance(cfg.mode, str):
@@ -82,8 +98,13 @@ def process_one_demo(data_sub_folder: str, cfg: DictConfig, processor_classes: d
                 raise
 
 def process_all_demos(cfg: DictConfig, processor_classes: dict) -> None:
-    # Choose processing order based on epic flag
-    processing_order = PROCESSING_ORDER_EPIC if cfg.epic else PROCESSING_ORDER
+    # Choose processing order based on dataset type
+    if getattr(cfg, 'rgb_only', False):
+        processing_order = PROCESSING_ORDER_RGB_ONLY
+    elif cfg.epic:
+        processing_order = PROCESSING_ORDER_EPIC
+    else:
+        processing_order = PROCESSING_ORDER
     
     # Handle both string and list modes
     if isinstance(cfg.mode, str):
@@ -122,8 +143,13 @@ def process_all_demos(cfg: DictConfig, processor_classes: dict) -> None:
                     raise
 
 def process_all_demos_parallel(cfg: DictConfig, processor_classes: dict) -> None:
-    # Choose processing order based on epic flag
-    processing_order = PROCESSING_ORDER_EPIC if cfg.epic else PROCESSING_ORDER
+    # Choose processing order based on dataset type
+    if getattr(cfg, 'rgb_only', False):
+        processing_order = PROCESSING_ORDER_RGB_ONLY
+    elif cfg.epic:
+        processing_order = PROCESSING_ORDER_EPIC
+    else:
+        processing_order = PROCESSING_ORDER
     
     # Handle both string and list modes
     if isinstance(cfg.mode, str):
@@ -218,6 +244,8 @@ def main(cfg: DictConfig):
     
     if cfg.n_processes > 1:
         process_all_demos_parallel(cfg, processor_classes)
+    elif hasattr(cfg, 'video_path') and cfg.video_path:
+        process_one_demo(Path(cfg.video_path).stem, cfg, processor_classes)
     elif cfg.demo_num is not None:
         process_one_demo(cfg.demo_num, cfg, processor_classes)
     else:
@@ -227,15 +255,24 @@ def main(cfg: DictConfig):
 def hydra_main(cfg: DictConfig):
     """
     Main entry point using Hydra configuration.
-    
+
     Example usage:
     - Process all demos with bbox: python process_data.py mode=bbox
     - Process single demo: python process_data.py mode=bbox demo_num=0
     - Use EPIC dataset: python process_data.py dataset=epic mode=bbox
+    - RGB-only processing (MP4 only, no depth): python process_data.py mode=all rgb_only=true
     - Parallel processing: python process_data.py mode=bbox n_processes=4
     - Process multiple modes sequentially: python process_data.py mode=bbox,hand3d
     - Process with custom order: python process_data.py mode=hand3d,bbox,action
     - Process with bracket notation (use quotes): python process_data.py "mode=[bbox,hand3d]"
+
+    Processing modes:
+    - rgb_only=true: MP4-only processing (no depth data required)
+      Pipeline: bbox → hand2d → arm_segmentation → action → smoothing → hand_inpaint → robot_inpaint
+    - epic=true: EPIC-KITCHENS dataset processing
+      Pipeline: bbox → hand2d → arm_segmentation → action → smoothing → hand_inpaint → robot_inpaint
+    - Default: Full processing with depth data
+      Pipeline: bbox → hand2d → arm_segmentation → hand_segmentation → hand3d → action → smoothing → hand_inpaint → robot_inpaint
     """
     main(cfg)
 

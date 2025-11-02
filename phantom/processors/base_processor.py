@@ -45,6 +45,7 @@ class BaseProcessor:
         self.gripper = cfg.gripper
         self.square = cfg.square
         self.epic = cfg.epic
+        self.rgb_only = getattr(cfg, 'rgb_only', False)  # RGB-only mode (no depth data)
         self.bimanual_setup = cfg.bimanual_setup
         self.target_hand = cfg.target_hand
         self.constrained_hand = cfg.constrained_hand
@@ -73,6 +74,18 @@ class BaseProcessor:
         self.paths_config = PathsConfig()
         self.paths_config.config['data_root'] = cfg.data_root_dir
         self.paths_config.config['processed_root'] = cfg.processed_data_root_dir
+
+        if hasattr(cfg, 'video_path') and cfg.video_path:
+            video_path = Path(cfg.video_path)
+            # In this case, data_root_dir is the parent of the video
+            # and processed_data_root_dir is a temporary directory.
+            # demo_name and demo_num are not used.
+            self.data_folder = cfg.data_root_dir
+            self.processed_data_folder = cfg.processed_data_root_dir
+            os.makedirs(self.processed_data_folder, exist_ok=True)
+            self.all_data_folders = [video_path.stem]
+            self.all_data_folders_idx = {video_path.stem: 0}
+            return
         
         self.data_folder = os.path.join(cfg.data_root_dir, cfg.demo_name)
         self.processed_data_folder = os.path.join(cfg.processed_data_root_dir, cfg.demo_name)
@@ -130,14 +143,22 @@ class BaseProcessor:
         Returns:
             Paths object containing all file paths
         """
+        video_path = Path(self.cfg.video_path) if hasattr(self.cfg, 'video_path') and self.cfg.video_path else None
         paths = Paths(
             data_path=Path(data_path),
-            robot_name=self.robot
+            robot_name=self.robot,
+            video_path=video_path
         )
         paths.ensure_directories_exist()
         return paths
     
     def get_save_folder(self, data_sub_folder: str) -> str:
+        # When video_path is provided, processed_data_folder is the root of the temp dir.
+        if hasattr(self.cfg, 'video_path') and self.cfg.video_path:
+            save_folder = os.path.join(self.processed_data_folder, str(data_sub_folder))
+            os.makedirs(save_folder, exist_ok=True)
+            return save_folder
+
         data_sub_folder_fullpath = os.path.join(self.data_folder, str(data_sub_folder))
         save_folder = os.path.join(self.processed_data_folder, str(data_sub_folder))
         # Check existing dirs using os.scandir

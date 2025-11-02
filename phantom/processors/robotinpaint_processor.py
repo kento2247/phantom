@@ -54,7 +54,11 @@ class RobotInpaintProcessor(BaseProcessor):
     Uses mujoco to overlay robot on human inpainted images.
     """
     # Processing constants for quality control and output formatting
-    TRACKING_ERROR_THRESHOLD = 0.05  # Maximum tracking error in meters
+    # For RGB-only mode without depth data, we must be very permissive due to:
+    # - Monocular 3D pose estimation has inherent depth/scale ambiguity
+    # - No metric scale information from depth sensors
+    # - Camera calibration uncertainties in egocentric views
+    TRACKING_ERROR_THRESHOLD = 0.50  # Maximum tracking error in meters (very permissive for RGB-only mode)
     DEFAULT_FPS = 15                 # Standard frame rate for output videos
     DEFAULT_CODEC = "ffv1"          # Lossless codec for high-quality output
 
@@ -91,6 +95,9 @@ class RobotInpaintProcessor(BaseProcessor):
                 n_steps_long=75,    
                 debug_cameras=self.debug_cameras,
                 square=self.square,
+                # Use offscreen rendering to avoid GUI errors in headless environments
+                has_renderer=False,
+                has_offscreen_renderer=True,
             )
         else:
             self.twin_robot = TwinBimanualRobot(
@@ -106,6 +113,9 @@ class RobotInpaintProcessor(BaseProcessor):
                 debug_cameras=self.debug_cameras,
                 epic=self.epic,
                 joint_controller=False,  # Use operational-space control
+                # Use offscreen rendering to avoid GUI errors in headless environments
+                has_renderer=False,
+                has_offscreen_renderer=True,
             )
 
     def __del__(self):
@@ -164,7 +174,12 @@ class RobotInpaintProcessor(BaseProcessor):
         if "birdview" in self.debug_cameras:
             img_birdview = []
 
-        for idx in tqdm(range(len(images['human_imgs'])), desc="Processing frames"):
+        # Track frame statistics
+        total_frames = len(images['human_imgs'])
+        processed_frames = 0
+        skipped_frames = 0
+
+        for idx in tqdm(range(total_frames), desc="Processing frames"):
             # Extract robot states for current frame
             left_state = self._get_robot_state(
                 data['ee_pts_left'][idx], 
@@ -184,7 +199,8 @@ class RobotInpaintProcessor(BaseProcessor):
             
             # Handle failed processing (tracking errors, simulation issues)
             if frame_results is None:
-                print(f"sdfsdfsTracking error too large at frame {idx}, skipping")
+                # Warning already logged in _process_single_frame
+                skipped_frames += 1
                 sequence.add_frame(TrainingData.create_empty_frame(
                     frame_idx=idx,
                 ))
@@ -192,6 +208,7 @@ class RobotInpaintProcessor(BaseProcessor):
                 if "birdview" in self.debug_cameras:
                     img_birdview.append(np.zeros_like(images['human_imgs'][idx]))
             else:
+                processed_frames += 1
                 # Create comprehensive training data annotation
                 sequence.add_frame(TrainingData(
                     frame_idx=idx,
@@ -208,6 +225,15 @@ class RobotInpaintProcessor(BaseProcessor):
                 img_overlay.append(frame_results['rgb_robot_overlay'])
                 if "birdview" in self.debug_cameras:
                     img_birdview.append(frame_results['birdview_img'])
+
+        # Print summary statistics
+        print(f"\n{'='*70}")
+        print(f"Robot Inpainting Summary:")
+        print(f"  Total frames: {total_frames}")
+        print(f"  Successfully processed: {processed_frames} ({100*processed_frames/total_frames:.1f}%)")
+        print(f"  Skipped (tracking errors): {skipped_frames} ({100*skipped_frames/total_frames:.1f}%)")
+        print(f"{'='*70}\n")
+
         return sequence, img_overlay, img_birdview
 
     
@@ -258,12 +284,15 @@ class RobotInpaintProcessor(BaseProcessor):
         # Validate tracking accuracy to ensure quality
         if self.bimanual_setup == "single_arm":
             if robot_results['pos_err'] > self.TRACKING_ERROR_THRESHOLD:
-                print(f"Tracking error too large at frame {idx}, skipping", robot_results['pos_err'])
-                logger.warning(f"Tracking error too large at frame {idx}, skipping")
+                msg = f"Frame {idx}: Tracking error {robot_results['pos_err']:.4f}m > {self.TRACKING_ERROR_THRESHOLD}m, skipping"
+                logger.warning(msg)
+                print(f"WARNING: {msg}")
                 return None
-        else:        
+        else:
             if robot_results['left_pos_err'] > self.TRACKING_ERROR_THRESHOLD or robot_results['right_pos_err'] > self.TRACKING_ERROR_THRESHOLD:
-                logger.warning(f"Tracking error too large at frame {idx}, skipping")
+                msg = f"Frame {idx}: Left error {robot_results['left_pos_err']:.4f}m, Right error {robot_results['right_pos_err']:.4f}m (threshold: {self.TRACKING_ERROR_THRESHOLD}m), skipping"
+                logger.warning(msg)
+                print(f"WARNING: {msg}")
                 return None
 
         # Generate robot overlay using appropriate method

@@ -75,6 +75,19 @@ cd phantom
 uv run python process_data.py demo_name=epic data_root_dir=../data/raw processed_data_root_dir=../data/processed mode=all --config-name=epic
 ```
 
+Process **RGB-only** data (MP4 video without depth data)
+
+```bash
+cd phantom
+# Using process_data.py
+uv run python process_data.py demo_name=YOUR_DEMO data_root_dir=../data/raw processed_data_root_dir=../data/processed mode=all rgb_only=true
+
+# Or using phantom_main.py
+uv run python phantom_main.py  # Configure rgb_only=True in create_config()
+```
+
+**Note**: RGB-only mode skips `hand_segmentation` and `hand3d` processing steps as they require depth data.
+
 ## Codebase Overview
 
 ### Process data

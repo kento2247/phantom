@@ -1,0 +1,224 @@
+
+======================================================================
+BATCH PROCESSING: 1 videos
+======================================================================
+
+======================================================================
+PHANTOM Pipeline - Human to Robot Hand Conversion
+======================================================================
+Input video: /workspace/data/raw/epic/0/video_L.mp4
+Processing mode: all
+======================================================================
+
+Running Phantom processing pipeline...
+apex is not installed
+apex is not installed
+apex is not installed
+Warning: make sure gym is installed if you want to use the GymWrapper.
+----------------- BBOX PROCESSOR -----------------
+----------------- HAND2D PROCESSOR -----------------
+WARNING: You are using a MANO model, with only 10 shape coefficients.
+load checkpoint from local path: ../submodules/phantom-hamer//_DATA/vitpose_ckpts/vitpose+_huge/wholebody.pth
+The model and loaded state dict do not match exactly
+
+unexpected key in source state_dict: backbone.blocks.0.mlp.experts.0.weight, backbone.blocks.0.mlp.experts.0.bias, backbone.blocks.0.mlp.experts.1.weight, backbone.blocks.0.mlp.experts.1.bias, backbone.blocks.0.mlp.experts.2.weight, backbone.blocks.0.mlp.experts.2.bias, backbone.blocks.0.mlp.experts.3.weight, backbone.blocks.0.mlp.experts.3.bias, backbone.blocks.0.mlp.experts.4.weight, backbone.blocks.0.mlp.experts.4.bias, backbone.blocks.0.mlp.experts.5.weight, backbone.blocks.0.mlp.experts.5.bias, backbone.blocks.1.mlp.experts.0.weight, backbone.blocks.1.mlp.experts.0.bias, backbone.blocks.1.mlp.experts.1.weight, backbone.blocks.1.mlp.experts.1.bias, backbone.blocks.1.mlp.experts.2.weight, backbone.blocks.1.mlp.experts.2.bias, backbone.blocks.1.mlp.experts.3.weight, backbone.blocks.1.mlp.experts.3.bias, backbone.blocks.1.mlp.experts.4.weight, backbone.blocks.1.mlp.experts.4.bias, backbone.blocks.1.mlp.experts.5.weight, backbone.blocks.1.mlp.experts.5.bias, backbone.blocks.2.mlp.experts.0.weight, backbone.blocks.2.mlp.experts.0.bias, backbone.blocks.2.mlp.experts.1.weight, backbone.blocks.2.mlp.experts.1.bias, backbone.blocks.2.mlp.experts.2.weight, backbone.blocks.2.mlp.experts.2.bias, backbone.blocks.2.mlp.experts.3.weight, backbone.blocks.2.mlp.experts.3.bias, backbone.blocks.2.mlp.experts.4.weight, backbone.blocks.2.mlp.experts.4.bias, backbone.blocks.2.mlp.experts.5.weight, backbone.blocks.2.mlp.experts.5.bias, backbone.blocks.3.mlp.experts.0.weight, backbone.blocks.3.mlp.experts.0.bias, backbone.blocks.3.mlp.experts.1.weight, backbone.blocks.3.mlp.experts.1.bias, backbone.blocks.3.mlp.experts.2.weight, backbone.blocks.3.mlp.experts.2.bias, backbone.blocks.3.mlp.experts.3.weight, backbone.blocks.3.mlp.experts.3.bias, backbone.blocks.3.mlp.experts.4.weight, backbone.blocks.3.mlp.experts.4.bias, backbone.blocks.3.mlp.experts.5.weight, backbone.blocks.3.mlp.experts.5.bias, backbone.blocks.4.mlp.experts.0.weight, backbone.blocks.4.mlp.experts.0.bias, backbone.blocks.4.mlp.experts.1.weight, backbone.blocks.4.mlp.experts.1.bias, backbone.blocks.4.mlp.experts.2.weight, backbone.blocks.4.mlp.experts.2.bias, backbone.blocks.4.mlp.experts.3.weight, backbone.blocks.4.mlp.experts.3.bias, backbone.blocks.4.mlp.experts.4.weight, backbone.blocks.4.mlp.experts.4.bias, backbone.blocks.4.mlp.experts.5.weight, backbone.blocks.4.mlp.experts.5.bias, backbone.blocks.5.mlp.experts.0.weight, backbone.blocks.5.mlp.experts.0.bias, backbone.blocks.5.mlp.experts.1.weight, backbone.blocks.5.mlp.experts.1.bias, backbone.blocks.5.mlp.experts.2.weight, backbone.blocks.5.mlp.experts.2.bias, backbone.blocks.5.mlp.experts.3.weight, backbone.blocks.5.mlp.experts.3.bias, backbone.blocks.5.mlp.experts.4.weight, backbone.blocks.5.mlp.experts.4.bias, backbone.blocks.5.mlp.experts.5.weight, backbone.blocks.5.mlp.experts.5.bias, backbone.blocks.6.mlp.experts.0.weight, backbone.blocks.6.mlp.experts.0.bias, backbone.blocks.6.mlp.experts.1.weight, backbone.blocks.6.mlp.experts.1.bias, backbone.blocks.6.mlp.experts.2.weight, backbone.blocks.6.mlp.experts.2.bias, backbone.blocks.6.mlp.experts.3.weight, backbone.blocks.6.mlp.experts.3.bias, backbone.blocks.6.mlp.experts.4.weight, backbone.blocks.6.mlp.experts.4.bias, backbone.blocks.6.mlp.experts.5.weight, backbone.blocks.6.mlp.experts.5.bias, backbone.blocks.7.mlp.experts.0.weight, backbone.blocks.7.mlp.experts.0.bias, backbone.blocks.7.mlp.experts.1.weight, backbone.blocks.7.mlp.experts.1.bias, backbone.blocks.7.mlp.experts.2.weight, backbone.blocks.7.mlp.experts.2.bias, backbone.blocks.7.mlp.experts.3.weight, backbone.blocks.7.mlp.experts.3.bias, backbone.blocks.7.mlp.experts.4.weight, backbone.blocks.7.mlp.experts.4.bias, backbone.blocks.7.mlp.experts.5.weight, backbone.blocks.7.mlp.experts.5.bias, backbone.blocks.8.mlp.experts.0.weight, backbone.blocks.8.mlp.experts.0.bias, backbone.blocks.8.mlp.experts.1.weight, backbone.blocks.8.mlp.experts.1.bias, backbone.blocks.8.mlp.experts.2.weight, backbone.blocks.8.mlp.experts.2.bias, backbone.blocks.8.mlp.experts.3.weight, backbone.blocks.8.mlp.experts.3.bias, backbone.blocks.8.mlp.experts.4.weight, backbone.blocks.8.mlp.experts.4.bias, backbone.blocks.8.mlp.experts.5.weight, backbone.blocks.8.mlp.experts.5.bias, backbone.blocks.9.mlp.experts.0.weight, backbone.blocks.9.mlp.experts.0.bias, backbone.blocks.9.mlp.experts.1.weight, backbone.blocks.9.mlp.experts.1.bias, backbone.blocks.9.mlp.experts.2.weight, backbone.blocks.9.mlp.experts.2.bias, backbone.blocks.9.mlp.experts.3.weight, backbone.blocks.9.mlp.experts.3.bias, backbone.blocks.9.mlp.experts.4.weight, backbone.blocks.9.mlp.experts.4.bias, backbone.blocks.9.mlp.experts.5.weight, backbone.blocks.9.mlp.experts.5.bias, backbone.blocks.10.mlp.experts.0.weight, backbone.blocks.10.mlp.experts.0.bias, backbone.blocks.10.mlp.experts.1.weight, backbone.blocks.10.mlp.experts.1.bias, backbone.blocks.10.mlp.experts.2.weight, backbone.blocks.10.mlp.experts.2.bias, backbone.blocks.10.mlp.experts.3.weight, backbone.blocks.10.mlp.experts.3.bias, backbone.blocks.10.mlp.experts.4.weight, backbone.blocks.10.mlp.experts.4.bias, backbone.blocks.10.mlp.experts.5.weight, backbone.blocks.10.mlp.experts.5.bias, backbone.blocks.11.mlp.experts.0.weight, backbone.blocks.11.mlp.experts.0.bias, backbone.blocks.11.mlp.experts.1.weight, backbone.blocks.11.mlp.experts.1.bias, backbone.blocks.11.mlp.experts.2.weight, backbone.blocks.11.mlp.experts.2.bias, backbone.blocks.11.mlp.experts.3.weight, backbone.blocks.11.mlp.experts.3.bias, backbone.blocks.11.mlp.experts.4.weight, backbone.blocks.11.mlp.experts.4.bias, backbone.blocks.11.mlp.experts.5.weight, backbone.blocks.11.mlp.experts.5.bias, backbone.blocks.12.mlp.experts.0.weight, backbone.blocks.12.mlp.experts.0.bias, backbone.blocks.12.mlp.experts.1.weight, backbone.blocks.12.mlp.experts.1.bias, backbone.blocks.12.mlp.experts.2.weight, backbone.blocks.12.mlp.experts.2.bias, backbone.blocks.12.mlp.experts.3.weight, backbone.blocks.12.mlp.experts.3.bias, backbone.blocks.12.mlp.experts.4.weight, backbone.blocks.12.mlp.experts.4.bias, backbone.blocks.12.mlp.experts.5.weight, backbone.blocks.12.mlp.experts.5.bias, backbone.blocks.13.mlp.experts.0.weight, backbone.blocks.13.mlp.experts.0.bias, backbone.blocks.13.mlp.experts.1.weight, backbone.blocks.13.mlp.experts.1.bias, backbone.blocks.13.mlp.experts.2.weight, backbone.blocks.13.mlp.experts.2.bias, backbone.blocks.13.mlp.experts.3.weight, backbone.blocks.13.mlp.experts.3.bias, backbone.blocks.13.mlp.experts.4.weight, backbone.blocks.13.mlp.experts.4.bias, backbone.blocks.13.mlp.experts.5.weight, backbone.blocks.13.mlp.experts.5.bias, backbone.blocks.14.mlp.experts.0.weight, backbone.blocks.14.mlp.experts.0.bias, backbone.blocks.14.mlp.experts.1.weight, backbone.blocks.14.mlp.experts.1.bias, backbone.blocks.14.mlp.experts.2.weight, backbone.blocks.14.mlp.experts.2.bias, backbone.blocks.14.mlp.experts.3.weight, backbone.blocks.14.mlp.experts.3.bias, backbone.blocks.14.mlp.experts.4.weight, backbone.blocks.14.mlp.experts.4.bias, backbone.blocks.14.mlp.experts.5.weight, backbone.blocks.14.mlp.experts.5.bias, backbone.blocks.15.mlp.experts.0.weight, backbone.blocks.15.mlp.experts.0.bias, backbone.blocks.15.mlp.experts.1.weight, backbone.blocks.15.mlp.experts.1.bias, backbone.blocks.15.mlp.experts.2.weight, backbone.blocks.15.mlp.experts.2.bias, backbone.blocks.15.mlp.experts.3.weight, backbone.blocks.15.mlp.experts.3.bias, backbone.blocks.15.mlp.experts.4.weight, backbone.blocks.15.mlp.experts.4.bias, backbone.blocks.15.mlp.experts.5.weight, backbone.blocks.15.mlp.experts.5.bias, backbone.blocks.16.mlp.experts.0.weight, backbone.blocks.16.mlp.experts.0.bias, backbone.blocks.16.mlp.experts.1.weight, backbone.blocks.16.mlp.experts.1.bias, backbone.blocks.16.mlp.experts.2.weight, backbone.blocks.16.mlp.experts.2.bias, backbone.blocks.16.mlp.experts.3.weight, backbone.blocks.16.mlp.experts.3.bias, backbone.blocks.16.mlp.experts.4.weight, backbone.blocks.16.mlp.experts.4.bias, backbone.blocks.16.mlp.experts.5.weight, backbone.blocks.16.mlp.experts.5.bias, backbone.blocks.17.mlp.experts.0.weight, backbone.blocks.17.mlp.experts.0.bias, backbone.blocks.17.mlp.experts.1.weight, backbone.blocks.17.mlp.experts.1.bias, backbone.blocks.17.mlp.experts.2.weight, backbone.blocks.17.mlp.experts.2.bias, backbone.blocks.17.mlp.experts.3.weight, backbone.blocks.17.mlp.experts.3.bias, backbone.blocks.17.mlp.experts.4.weight, backbone.blocks.17.mlp.experts.4.bias, backbone.blocks.17.mlp.experts.5.weight, backbone.blocks.17.mlp.experts.5.bias, backbone.blocks.18.mlp.experts.0.weight, backbone.blocks.18.mlp.experts.0.bias, backbone.blocks.18.mlp.experts.1.weight, backbone.blocks.18.mlp.experts.1.bias, backbone.blocks.18.mlp.experts.2.weight, backbone.blocks.18.mlp.experts.2.bias, backbone.blocks.18.mlp.experts.3.weight, backbone.blocks.18.mlp.experts.3.bias, backbone.blocks.18.mlp.experts.4.weight, backbone.blocks.18.mlp.experts.4.bias, backbone.blocks.18.mlp.experts.5.weight, backbone.blocks.18.mlp.experts.5.bias, backbone.blocks.19.mlp.experts.0.weight, backbone.blocks.19.mlp.experts.0.bias, backbone.blocks.19.mlp.experts.1.weight, backbone.blocks.19.mlp.experts.1.bias, backbone.blocks.19.mlp.experts.2.weight, backbone.blocks.19.mlp.experts.2.bias, backbone.blocks.19.mlp.experts.3.weight, backbone.blocks.19.mlp.experts.3.bias, backbone.blocks.19.mlp.experts.4.weight, backbone.blocks.19.mlp.experts.4.bias, backbone.blocks.19.mlp.experts.5.weight, backbone.blocks.19.mlp.experts.5.bias, backbone.blocks.20.mlp.experts.0.weight, backbone.blocks.20.mlp.experts.0.bias, backbone.blocks.20.mlp.experts.1.weight, backbone.blocks.20.mlp.experts.1.bias, backbone.blocks.20.mlp.experts.2.weight, backbone.blocks.20.mlp.experts.2.bias, backbone.blocks.20.mlp.experts.3.weight, backbone.blocks.20.mlp.experts.3.bias, backbone.blocks.20.mlp.experts.4.weight, backbone.blocks.20.mlp.experts.4.bias, backbone.blocks.20.mlp.experts.5.weight, backbone.blocks.20.mlp.experts.5.bias, backbone.blocks.21.mlp.experts.0.weight, backbone.blocks.21.mlp.experts.0.bias, backbone.blocks.21.mlp.experts.1.weight, backbone.blocks.21.mlp.experts.1.bias, backbone.blocks.21.mlp.experts.2.weight, backbone.blocks.21.mlp.experts.2.bias, backbone.blocks.21.mlp.experts.3.weight, backbone.blocks.21.mlp.experts.3.bias, backbone.blocks.21.mlp.experts.4.weight, backbone.blocks.21.mlp.experts.4.bias, backbone.blocks.21.mlp.experts.5.weight, backbone.blocks.21.mlp.experts.5.bias, backbone.blocks.22.mlp.experts.0.weight, backbone.blocks.22.mlp.experts.0.bias, backbone.blocks.22.mlp.experts.1.weight, backbone.blocks.22.mlp.experts.1.bias, backbone.blocks.22.mlp.experts.2.weight, backbone.blocks.22.mlp.experts.2.bias, backbone.blocks.22.mlp.experts.3.weight, backbone.blocks.22.mlp.experts.3.bias, backbone.blocks.22.mlp.experts.4.weight, backbone.blocks.22.mlp.experts.4.bias, backbone.blocks.22.mlp.experts.5.weight, backbone.blocks.22.mlp.experts.5.bias, backbone.blocks.23.mlp.experts.0.weight, backbone.blocks.23.mlp.experts.0.bias, backbone.blocks.23.mlp.experts.1.weight, backbone.blocks.23.mlp.experts.1.bias, backbone.blocks.23.mlp.experts.2.weight, backbone.blocks.23.mlp.experts.2.bias, backbone.blocks.23.mlp.experts.3.weight, backbone.blocks.23.mlp.experts.3.bias, backbone.blocks.23.mlp.experts.4.weight, backbone.blocks.23.mlp.experts.4.bias, backbone.blocks.23.mlp.experts.5.weight, backbone.blocks.23.mlp.experts.5.bias, backbone.blocks.24.mlp.experts.0.weight, backbone.blocks.24.mlp.experts.0.bias, backbone.blocks.24.mlp.experts.1.weight, backbone.blocks.24.mlp.experts.1.bias, backbone.blocks.24.mlp.experts.2.weight, backbone.blocks.24.mlp.experts.2.bias, backbone.blocks.24.mlp.experts.3.weight, backbone.blocks.24.mlp.experts.3.bias, backbone.blocks.24.mlp.experts.4.weight, backbone.blocks.24.mlp.experts.4.bias, backbone.blocks.24.mlp.experts.5.weight, backbone.blocks.24.mlp.experts.5.bias, backbone.blocks.25.mlp.experts.0.weight, backbone.blocks.25.mlp.experts.0.bias, backbone.blocks.25.mlp.experts.1.weight, backbone.blocks.25.mlp.experts.1.bias, backbone.blocks.25.mlp.experts.2.weight, backbone.blocks.25.mlp.experts.2.bias, backbone.blocks.25.mlp.experts.3.weight, backbone.blocks.25.mlp.experts.3.bias, backbone.blocks.25.mlp.experts.4.weight, backbone.blocks.25.mlp.experts.4.bias, backbone.blocks.25.mlp.experts.5.weight, backbone.blocks.25.mlp.experts.5.bias, backbone.blocks.26.mlp.experts.0.weight, backbone.blocks.26.mlp.experts.0.bias, backbone.blocks.26.mlp.experts.1.weight, backbone.blocks.26.mlp.experts.1.bias, backbone.blocks.26.mlp.experts.2.weight, backbone.blocks.26.mlp.experts.2.bias, backbone.blocks.26.mlp.experts.3.weight, backbone.blocks.26.mlp.experts.3.bias, backbone.blocks.26.mlp.experts.4.weight, backbone.blocks.26.mlp.experts.4.bias, backbone.blocks.26.mlp.experts.5.weight, backbone.blocks.26.mlp.experts.5.bias, backbone.blocks.27.mlp.experts.0.weight, backbone.blocks.27.mlp.experts.0.bias, backbone.blocks.27.mlp.experts.1.weight, backbone.blocks.27.mlp.experts.1.bias, backbone.blocks.27.mlp.experts.2.weight, backbone.blocks.27.mlp.experts.2.bias, backbone.blocks.27.mlp.experts.3.weight, backbone.blocks.27.mlp.experts.3.bias, backbone.blocks.27.mlp.experts.4.weight, backbone.blocks.27.mlp.experts.4.bias, backbone.blocks.27.mlp.experts.5.weight, backbone.blocks.27.mlp.experts.5.bias, backbone.blocks.28.mlp.experts.0.weight, backbone.blocks.28.mlp.experts.0.bias, backbone.blocks.28.mlp.experts.1.weight, backbone.blocks.28.mlp.experts.1.bias, backbone.blocks.28.mlp.experts.2.weight, backbone.blocks.28.mlp.experts.2.bias, backbone.blocks.28.mlp.experts.3.weight, backbone.blocks.28.mlp.experts.3.bias, backbone.blocks.28.mlp.experts.4.weight, backbone.blocks.28.mlp.experts.4.bias, backbone.blocks.28.mlp.experts.5.weight, backbone.blocks.28.mlp.experts.5.bias, backbone.blocks.29.mlp.experts.0.weight, backbone.blocks.29.mlp.experts.0.bias, backbone.blocks.29.mlp.experts.1.weight, backbone.blocks.29.mlp.experts.1.bias, backbone.blocks.29.mlp.experts.2.weight, backbone.blocks.29.mlp.experts.2.bias, backbone.blocks.29.mlp.experts.3.weight, backbone.blocks.29.mlp.experts.3.bias, backbone.blocks.29.mlp.experts.4.weight, backbone.blocks.29.mlp.experts.4.bias, backbone.blocks.29.mlp.experts.5.weight, backbone.blocks.29.mlp.experts.5.bias, backbone.blocks.30.mlp.experts.0.weight, backbone.blocks.30.mlp.experts.0.bias, backbone.blocks.30.mlp.experts.1.weight, backbone.blocks.30.mlp.experts.1.bias, backbone.blocks.30.mlp.experts.2.weight, backbone.blocks.30.mlp.experts.2.bias, backbone.blocks.30.mlp.experts.3.weight, backbone.blocks.30.mlp.experts.3.bias, backbone.blocks.30.mlp.experts.4.weight, backbone.blocks.30.mlp.experts.4.bias, backbone.blocks.30.mlp.experts.5.weight, backbone.blocks.30.mlp.experts.5.bias, backbone.blocks.31.mlp.experts.0.weight, backbone.blocks.31.mlp.experts.0.bias, backbone.blocks.31.mlp.experts.1.weight, backbone.blocks.31.mlp.experts.1.bias, backbone.blocks.31.mlp.experts.2.weight, backbone.blocks.31.mlp.experts.2.bias, backbone.blocks.31.mlp.experts.3.weight, backbone.blocks.31.mlp.experts.3.bias, backbone.blocks.31.mlp.experts.4.weight, backbone.blocks.31.mlp.experts.4.bias, backbone.blocks.31.mlp.experts.5.weight, backbone.blocks.31.mlp.experts.5.bias
+
+----------------- ARM_SEGMENTATION PROCESSOR -----------------
+----------------- ACTION PROCESSOR -----------------
+----------------- SMOOTHING PROCESSOR -----------------
+----------------- HAND_INPAINT PROCESSOR -----------------
+load pretrained SPyNet...
+load checkpoint from http path: https://download.openmmlab.com/mmediting/restorers/basicvsr/spynet_20210409-c6c1bd09.pth
+----------------- ROBOT_INPAINT PROCESSOR -----------------
+WARNING: Frame 0: Left error 0.6584m, Right error 0.0265m (threshold: 0.5m), skipping
+WARNING: Frame 1: Left error 0.6849m, Right error 0.0447m (threshold: 0.5m), skipping
+WARNING: Frame 3: Left error 0.7291m, Right error 0.0848m (threshold: 0.5m), skipping
+WARNING: Frame 6: Left error 0.5007m, Right error 0.0960m (threshold: 0.5m), skipping
+WARNING: Frame 7: Left error 0.8853m, Right error 0.1040m (threshold: 0.5m), skipping
+WARNING: Frame 8: Left error 0.7197m, Right error 0.1021m (threshold: 0.5m), skipping
+WARNING: Frame 9: Left error 0.5679m, Right error 0.1015m (threshold: 0.5m), skipping
+WARNING: Frame 10: Left error 1.1242m, Right error 0.0953m (threshold: 0.5m), skipping
+WARNING: Frame 11: Left error 0.6775m, Right error 0.0980m (threshold: 0.5m), skipping
+WARNING: Frame 12: Left error 0.8230m, Right error 0.1000m (threshold: 0.5m), skipping
+WARNING: Frame 13: Left error 0.6531m, Right error 0.1063m (threshold: 0.5m), skipping
+WARNING: Frame 14: Left error 0.5874m, Right error 0.1072m (threshold: 0.5m), skipping
+WARNING: Frame 15: Left error 0.6007m, Right error 0.1202m (threshold: 0.5m), skipping
+WARNING: Frame 16: Left error 0.8900m, Right error 0.1307m (threshold: 0.5m), skipping
+WARNING: Frame 17: Left error 0.6932m, Right error 0.1379m (threshold: 0.5m), skipping
+WARNING: Frame 18: Left error 1.0283m, Right error 0.1449m (threshold: 0.5m), skipping
+WARNING: Frame 19: Left error 1.0848m, Right error 0.1515m (threshold: 0.5m), skipping
+WARNING: Frame 20: Left error 0.9638m, Right error 0.1589m (threshold: 0.5m), skipping
+WARNING: Frame 21: Left error 1.0827m, Right error 0.1662m (threshold: 0.5m), skipping
+WARNING: Frame 22: Left error 1.1409m, Right error 0.1690m (threshold: 0.5m), skipping
+WARNING: Frame 23: Left error 1.1431m, Right error 0.1652m (threshold: 0.5m), skipping
+WARNING: Frame 24: Left error 1.0934m, Right error 0.1590m (threshold: 0.5m), skipping
+WARNING: Frame 25: Left error 1.1427m, Right error 0.1583m (threshold: 0.5m), skipping
+WARNING: Frame 26: Left error 0.5629m, Right error 0.1589m (threshold: 0.5m), skipping
+WARNING: Frame 27: Left error 0.5578m, Right error 0.1630m (threshold: 0.5m), skipping
+WARNING: Frame 28: Left error 0.5786m, Right error 0.1655m (threshold: 0.5m), skipping
+WARNING: Frame 29: Left error 0.5858m, Right error 0.1653m (threshold: 0.5m), skipping
+WARNING: Frame 30: Left error 0.5850m, Right error 0.1613m (threshold: 0.5m), skipping
+WARNING: Frame 31: Left error 0.5835m, Right error 0.1624m (threshold: 0.5m), skipping
+WARNING: Frame 32: Left error 0.5828m, Right error 0.1637m (threshold: 0.5m), skipping
+WARNING: Frame 33: Left error 0.5832m, Right error 0.1644m (threshold: 0.5m), skipping
+WARNING: Frame 34: Left error 0.5853m, Right error 0.1587m (threshold: 0.5m), skipping
+WARNING: Frame 35: Left error 0.5946m, Right error 0.1538m (threshold: 0.5m), skipping
+WARNING: Frame 36: Left error 0.9769m, Right error 0.1532m (threshold: 0.5m), skipping
+WARNING: Frame 37: Left error 0.6155m, Right error 0.1492m (threshold: 0.5m), skipping
+WARNING: Frame 38: Left error 0.9531m, Right error 0.1448m (threshold: 0.5m), skipping
+WARNING: Frame 39: Left error 1.0599m, Right error 0.1389m (threshold: 0.5m), skipping
+WARNING: Frame 40: Left error 1.1401m, Right error 0.1332m (threshold: 0.5m), skipping
+WARNING: Frame 41: Left error 1.1667m, Right error 0.1306m (threshold: 0.5m), skipping
+WARNING: Frame 42: Left error 1.1650m, Right error 0.1307m (threshold: 0.5m), skipping
+WARNING: Frame 43: Left error 1.1643m, Right error 0.1342m (threshold: 0.5m), skipping
+WARNING: Frame 44: Left error 1.1639m, Right error 0.1412m (threshold: 0.5m), skipping
+WARNING: Frame 45: Left error 1.1638m, Right error 0.1481m (threshold: 0.5m), skipping
+WARNING: Frame 46: Left error 1.1653m, Right error 0.1467m (threshold: 0.5m), skipping
+WARNING: Frame 47: Left error 1.1668m, Right error 0.1482m (threshold: 0.5m), skipping
+WARNING: Frame 48: Left error 1.1669m, Right error 0.1475m (threshold: 0.5m), skipping
+WARNING: Frame 49: Left error 1.1662m, Right error 0.1506m (threshold: 0.5m), skipping
+WARNING: Frame 50: Left error 1.1432m, Right error 0.1556m (threshold: 0.5m), skipping
+WARNING: Frame 51: Left error 1.0221m, Right error 0.1621m (threshold: 0.5m), skipping
+WARNING: Frame 52: Left error 0.8376m, Right error 0.1671m (threshold: 0.5m), skipping
+WARNING: Frame 53: Left error 0.5044m, Right error 0.1699m (threshold: 0.5m), skipping
+WARNING: Frame 77: Left error 0.5548m, Right error 0.2522m (threshold: 0.5m), skipping
+WARNING: Frame 78: Left error 0.8347m, Right error 0.2308m (threshold: 0.5m), skipping
+WARNING: Frame 79: Left error 0.7104m, Right error 0.2180m (threshold: 0.5m), skipping
+WARNING: Frame 81: Left error 0.7581m, Right error 0.2030m (threshold: 0.5m), skipping
+WARNING: Frame 99: Left error 0.8825m, Right error 0.1107m (threshold: 0.5m), skipping
+WARNING: Frame 101: Left error 0.5615m, Right error 0.1174m (threshold: 0.5m), skipping
+WARNING: Frame 109: Left error 0.5065m, Right error 0.1193m (threshold: 0.5m), skipping
+WARNING: Frame 110: Left error 0.5126m, Right error 0.1154m (threshold: 0.5m), skipping
+WARNING: Frame 111: Left error 0.8603m, Right error 0.1131m (threshold: 0.5m), skipping
+WARNING: Frame 113: Left error 0.5538m, Right error 0.1113m (threshold: 0.5m), skipping
+WARNING: Frame 114: Left error 0.6728m, Right error 0.1102m (threshold: 0.5m), skipping
+WARNING: Frame 115: Left error 0.9697m, Right error 0.1074m (threshold: 0.5m), skipping
+WARNING: Frame 116: Left error 0.7405m, Right error 0.1031m (threshold: 0.5m), skipping
+WARNING: Frame 118: Left error 0.5256m, Right error 0.0975m (threshold: 0.5m), skipping
+WARNING: Frame 121: Left error 0.6071m, Right error 0.0792m (threshold: 0.5m), skipping
+WARNING: Frame 122: Left error 0.5321m, Right error 0.0760m (threshold: 0.5m), skipping
+WARNING: Frame 123: Left error 1.1040m, Right error 0.0741m (threshold: 0.5m), skipping
+WARNING: Frame 124: Left error 0.8865m, Right error 0.0739m (threshold: 0.5m), skipping
+WARNING: Frame 125: Left error 1.0049m, Right error 0.0746m (threshold: 0.5m), skipping
+WARNING: Frame 127: Left error 0.5607m, Right error 0.0759m (threshold: 0.5m), skipping
+WARNING: Frame 129: Left error 0.5830m, Right error 0.0853m (threshold: 0.5m), skipping
+WARNING: Frame 131: Left error 0.6787m, Right error 0.1002m (threshold: 0.5m), skipping
+WARNING: Frame 132: Left error 0.7202m, Right error 0.1091m (threshold: 0.5m), skipping
+WARNING: Frame 135: Left error 0.5363m, Right error 0.1229m (threshold: 0.5m), skipping
+WARNING: Frame 136: Left error 0.6212m, Right error 0.1260m (threshold: 0.5m), skipping
+WARNING: Frame 159: Left error 0.7389m, Right error 0.1041m (threshold: 0.5m), skipping
+WARNING: Frame 160: Left error 0.6689m, Right error 0.1001m (threshold: 0.5m), skipping
+WARNING: Frame 161: Left error 0.7063m, Right error 0.0948m (threshold: 0.5m), skipping
+WARNING: Frame 163: Left error 0.5051m, Right error 0.0741m (threshold: 0.5m), skipping
+WARNING: Frame 165: Left error 0.6905m, Right error 0.0835m (threshold: 0.5m), skipping
+WARNING: Frame 166: Left error 1.0351m, Right error 0.0764m (threshold: 0.5m), skipping
+WARNING: Frame 168: Left error 0.7251m, Right error 0.0710m (threshold: 0.5m), skipping
+WARNING: Frame 169: Left error 1.0192m, Right error 0.0681m (threshold: 0.5m), skipping
+WARNING: Frame 170: Left error 0.8277m, Right error 0.0645m (threshold: 0.5m), skipping
+WARNING: Frame 171: Left error 0.5088m, Right error 0.0596m (threshold: 0.5m), skipping
+WARNING: Frame 172: Left error 0.5002m, Right error 0.0545m (threshold: 0.5m), skipping
+WARNING: Frame 174: Left error 1.0530m, Right error 0.0461m (threshold: 0.5m), skipping
+WARNING: Frame 175: Left error 0.7983m, Right error 0.0425m (threshold: 0.5m), skipping
+WARNING: Frame 176: Left error 0.7489m, Right error 0.0448m (threshold: 0.5m), skipping
+WARNING: Frame 178: Left error 0.7864m, Right error 0.0537m (threshold: 0.5m), skipping
+WARNING: Frame 179: Left error 0.8755m, Right error 0.0568m (threshold: 0.5m), skipping
+WARNING: Frame 180: Left error 0.9724m, Right error 0.0602m (threshold: 0.5m), skipping
+WARNING: Frame 181: Left error 0.5214m, Right error 0.0598m (threshold: 0.5m), skipping
+WARNING: Frame 182: Left error 0.5182m, Right error 0.0630m (threshold: 0.5m), skipping
+WARNING: Frame 184: Left error 0.7263m, Right error 0.0442m (threshold: 0.5m), skipping
+WARNING: Frame 186: Left error 0.7486m, Right error 0.0155m (threshold: 0.5m), skipping
+WARNING: Frame 194: Left error 0.7061m, Right error 0.0004m (threshold: 0.5m), skipping
+WARNING: Frame 195: Left error 0.8779m, Right error 0.0002m (threshold: 0.5m), skipping
+WARNING: Frame 196: Left error 0.5378m, Right error 0.0003m (threshold: 0.5m), skipping
+WARNING: Frame 198: Left error 0.8585m, Right error 0.0003m (threshold: 0.5m), skipping
+WARNING: Frame 199: Left error 0.8583m, Right error 0.0002m (threshold: 0.5m), skipping
+WARNING: Frame 200: Left error 0.7146m, Right error 0.0002m (threshold: 0.5m), skipping
+WARNING: Frame 201: Left error 0.5183m, Right error 0.0002m (threshold: 0.5m), skipping
+WARNING: Frame 204: Left error 0.6441m, Right error 0.0003m (threshold: 0.5m), skipping
+WARNING: Frame 205: Left error 0.8604m, Right error 0.0006m (threshold: 0.5m), skipping
+WARNING: Frame 206: Left error 0.8150m, Right error 0.0008m (threshold: 0.5m), skipping
+WARNING: Frame 207: Left error 0.8819m, Right error 0.0069m (threshold: 0.5m), skipping
+WARNING: Frame 208: Left error 0.9086m, Right error 0.0132m (threshold: 0.5m), skipping
+WARNING: Frame 209: Left error 0.9312m, Right error 0.0176m (threshold: 0.5m), skipping
+WARNING: Frame 210: Left error 0.8703m, Right error 0.0191m (threshold: 0.5m), skipping
+WARNING: Frame 211: Left error 0.9228m, Right error 0.0191m (threshold: 0.5m), skipping
+WARNING: Frame 212: Left error 0.9103m, Right error 0.0169m (threshold: 0.5m), skipping
+WARNING: Frame 213: Left error 0.5621m, Right error 0.0160m (threshold: 0.5m), skipping
+WARNING: Frame 214: Left error 0.5716m, Right error 0.0146m (threshold: 0.5m), skipping
+WARNING: Frame 215: Left error 0.6453m, Right error 0.0134m (threshold: 0.5m), skipping
+WARNING: Frame 216: Left error 0.6199m, Right error 0.0118m (threshold: 0.5m), skipping
+WARNING: Frame 218: Left error 0.6535m, Right error 0.0181m (threshold: 0.5m), skipping
+WARNING: Frame 219: Left error 0.5634m, Right error 0.0014m (threshold: 0.5m), skipping
+WARNING: Frame 220: Left error 0.6265m, Right error 0.0133m (threshold: 0.5m), skipping
+WARNING: Frame 222: Left error 1.0829m, Right error 0.0184m (threshold: 0.5m), skipping
+WARNING: Frame 223: Left error 0.6762m, Right error 0.0223m (threshold: 0.5m), skipping
+WARNING: Frame 229: Left error 0.7216m, Right error 0.0300m (threshold: 0.5m), skipping
+WARNING: Frame 230: Left error 0.6007m, Right error 0.0296m (threshold: 0.5m), skipping
+WARNING: Frame 231: Left error 0.5493m, Right error 0.0305m (threshold: 0.5m), skipping
+WARNING: Frame 232: Left error 0.5910m, Right error 0.0316m (threshold: 0.5m), skipping
+WARNING: Frame 233: Left error 0.5762m, Right error 0.0330m (threshold: 0.5m), skipping
+WARNING: Frame 234: Left error 0.8387m, Right error 0.0346m (threshold: 0.5m), skipping
+WARNING: Frame 235: Left error 0.5702m, Right error 0.0343m (threshold: 0.5m), skipping
+WARNING: Frame 236: Left error 0.7099m, Right error 0.0341m (threshold: 0.5m), skipping
+WARNING: Frame 237: Left error 0.8643m, Right error 0.0366m (threshold: 0.5m), skipping
+WARNING: Frame 238: Left error 0.7562m, Right error 0.0354m (threshold: 0.5m), skipping
+WARNING: Frame 240: Left error 0.5280m, Right error 0.0287m (threshold: 0.5m), skipping
+WARNING: Frame 241: Left error 0.7888m, Right error 0.0543m (threshold: 0.5m), skipping
+WARNING: Frame 242: Left error 0.8165m, Right error 0.0476m (threshold: 0.5m), skipping
+WARNING: Frame 245: Left error 0.7071m, Right error 0.0291m (threshold: 0.5m), skipping
+WARNING: Frame 246: Left error 0.6179m, Right error 0.0141m (threshold: 0.5m), skipping
+WARNING: Frame 248: Left error 0.7120m, Right error 0.0022m (threshold: 0.5m), skipping
+WARNING: Frame 255: Left error 0.5784m, Right error 0.0687m (threshold: 0.5m), skipping
+WARNING: Frame 259: Left error 1.0311m, Right error 0.1378m (threshold: 0.5m), skipping
+WARNING: Frame 260: Left error 1.0372m, Right error 0.1430m (threshold: 0.5m), skipping
+WARNING: Frame 261: Left error 1.0391m, Right error 0.1101m (threshold: 0.5m), skipping
+WARNING: Frame 262: Left error 1.1187m, Right error 0.1157m (threshold: 0.5m), skipping
+WARNING: Frame 263: Left error 1.0965m, Right error 0.1328m (threshold: 0.5m), skipping
+WARNING: Frame 264: Left error 1.0969m, Right error 0.1349m (threshold: 0.5m), skipping
+WARNING: Frame 265: Left error 1.0095m, Right error 0.1491m (threshold: 0.5m), skipping
+WARNING: Frame 266: Left error 0.9558m, Right error 0.1506m (threshold: 0.5m), skipping
+WARNING: Frame 267: Left error 0.6603m, Right error 0.1563m (threshold: 0.5m), skipping
+WARNING: Frame 268: Left error 0.5336m, Right error 0.1589m (threshold: 0.5m), skipping
+WARNING: Frame 282: Left error 1.2010m, Right error 0.0131m (threshold: 0.5m), skipping
+WARNING: Frame 283: Left error 1.0785m, Right error 0.0006m (threshold: 0.5m), skipping
+WARNING: Frame 284: Left error 0.9718m, Right error 0.0001m (threshold: 0.5m), skipping
+WARNING: Frame 285: Left error 0.9643m, Right error 0.0003m (threshold: 0.5m), skipping
+WARNING: Frame 286: Left error 0.9066m, Right error 0.0002m (threshold: 0.5m), skipping
+
+======================================================================
+Robot Inpainting Summary:
+  Total frames: 287
+  Successfully processed: 133 (46.3%)
+  Skipped (tracking errors): 154 (53.7%)
+======================================================================
+
+
+Searching for output video...
+  Demo folder: /tmp/phantom_bn5aqr4b/video_L
+  Inpaint folder: /tmp/phantom_bn5aqr4b/video_L/inpaint_processor
+
+  Files in demo folder:
+    - video_rgb_imgs.mkv
+    - video_overlay_Kinova3_shoulders.mkv
+    - video_annot.mp4
+
+  Files in inpaint folder:
+    - video_human_inpaint.mkv
+
+  Checking candidates:
+    ✗ Not found: video_inpaint_overlay.mkv
+    ✓ FOUND: video_overlay_Kinova3_shoulders.mkv
+      Full path: /tmp/phantom_bn5aqr4b/video_L/video_overlay_Kinova3_shoulders.mkv
+
+Converting video to MP4 format...
+
+======================================================================
+Processing complete! Output saved to: /workspace/results/sora2/1/video_L.mp4
+======================================================================
+
+======================================================================
+BATCH PROCESSING COMPLETE
+======================================================================
+Successful: 1/1
+Failed: 0/1
+Output paths: ['/workspace/results/sora2/1/video_L.mp4']

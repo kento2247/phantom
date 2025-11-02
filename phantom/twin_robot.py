@@ -85,7 +85,7 @@ class TwinRobot:
     
     def __init__(self, robot_name: str, gripper_name: str, camera_params: MujocoCameraParams, camera_height: int, camera_width: int,
                  render: bool, n_steps_short: int, n_steps_long: int, debug_cameras: list[str] = [], 
-                 square: bool = False): 
+                 square: bool = False, has_renderer: bool = True, has_offscreen_renderer: bool = False): 
         """
         Initialize the single-arm robot twin.
         
@@ -100,6 +100,8 @@ class TwinRobot:
             n_steps_long: Number of simulation steps for initial/slow movements
             debug_cameras: Additional camera names for debugging views
             square: Whether to crop images to square aspect ratio
+            has_renderer: If True, will use on-screen rendering.
+            has_offscreen_renderer: If True, will use off-screen rendering.
         """
         # Store configuration parameters
         self.robot_name = robot_name
@@ -154,7 +156,8 @@ class TwinRobot:
         # Create the robosuite environment
         self.env = EnvRobosuite(
             **options,
-            render=render,
+            has_renderer=has_renderer,
+            has_offscreen_renderer=has_offscreen_renderer,
             render_offscreen=True,  # Enable offscreen rendering for image capture
             use_image_obs=True,
             camera_names=[self.camera_params.name] + self.debug_cameras,
@@ -409,22 +412,47 @@ class TwinRobot:
     def get_seg_image(self, obs: dict) -> np.ndarray:
         """
         Extract instance segmentation image.
-        
+
         Args:
             obs: Observation dictionary containing segmentation data
-            
+
         Returns:
             Segmentation image as uint8 array where each pixel value
             represents a different object instance ID
         """
-        img = obs["frontview_segmentation_instance"]  # Fixed camera name for single-arm
+        # Try to get segmentation image with proper key name
+        seg_key = "frontview_segmentation_instance"  # Fixed camera name for single-arm
+
+        # Check if the key exists in obs
+        if seg_key not in obs:
+            # Try alternative key names
+            possible_keys = [
+                "frontview_segmentation",
+                "frontview_image_segmentation",
+                "segmentation_instance",
+            ]
+
+            for key in possible_keys:
+                if key in obs:
+                    seg_key = key
+                    break
+            else:
+                # If no segmentation key found, raise informative error
+                available_keys = [k for k in obs.keys() if 'seg' in k.lower() or 'frontview' in k]
+                raise KeyError(
+                    f"Segmentation key '{seg_key}' not found in observation. "
+                    f"Available keys with segmentation or frontview: {available_keys}. "
+                    f"All keys: {list(obs.keys())}"
+                )
+
+        img = obs[seg_key]
         height = img.shape[0]
         width = img.shape[1]
-        
+
         # Crop to square if requested
         if self.square:
             n_remove = int((width - height)/2)
-            img = img[:,n_remove:-n_remove,:]  
+            img = img[:,n_remove:-n_remove,:]
         img = img.astype(np.uint8)
         return img
 

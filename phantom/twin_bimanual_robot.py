@@ -91,7 +91,8 @@ class TwinBimanualRobot:
     def __init__(self, robot_name: str, gripper_name: str, bimanual_setup: str,
                  camera_params: MujocoCameraParams, camera_height: int, camera_width: int,
                  render: bool, n_steps_short: int, n_steps_long: int, square: bool = False,
-                 debug_cameras: list[str] = [], epic: bool = False, joint_controller: bool = False): 
+                 debug_cameras: list[str] = [], epic: bool = False, joint_controller: bool = False,
+                 has_renderer: bool = True, has_offscreen_renderer: bool = False): 
         """
         Initialize the bimanual robot twin.
         
@@ -109,6 +110,8 @@ class TwinBimanualRobot:
             debug_cameras: Additional camera names for debugging views
             epic: Whether to use Epic Kitchen coordinate system
             joint_controller: Whether to use joint-level control instead of OSC
+            has_renderer: If True, will use on-screen rendering.
+            has_offscreen_renderer: If True, will use off-screen rendering.
         """
         # Store configuration parameters
         self.robot_name = robot_name
@@ -121,7 +124,9 @@ class TwinBimanualRobot:
         self.num_frames = 2  # Number of frames to keep in observation history
         self.camera_height = camera_height
         self.camera_width = camera_width
-        self.camera_name = "zed"  # Main camera name
+        # Camera name is determined by robosuite environment
+        # Even though we pass camera_params.name, robosuite uses "frontview" for bimanual setups
+        self.camera_name = "frontview"  # Actual camera name used by MuJoCo/robosuite
         self.square = square
         self.debug_cameras = list(debug_cameras) if debug_cameras else []
         self.epic = epic  # Epic Kitchen mode flag
@@ -192,7 +197,8 @@ class TwinBimanualRobot:
         # Create the robosuite environment
         self.env = EnvRobosuite(
             **options,
-            render=render,
+            has_renderer=has_renderer,
+            has_offscreen_renderer=has_offscreen_renderer,
             render_offscreen=True,  # Enable offscreen rendering for image capture
             use_image_obs=True,
             camera_names=[self.camera_params.name] + self.debug_cameras,
@@ -514,22 +520,47 @@ class TwinBimanualRobot:
     def get_seg_image(self, obs: dict) -> np.ndarray:
         """
         Extract instance segmentation image.
-        
+
         Args:
             obs: Observation dictionary containing segmentation data
-            
+
         Returns:
             Segmentation image as uint8 array where each pixel value
             represents a different object instance ID
         """
-        img = obs[f"{self.camera_name}_segmentation_instance"]
+        # Try to get segmentation image with proper key name
+        seg_key = f"{self.camera_name}_segmentation_instance"
+
+        # Check if the key exists in obs
+        if seg_key not in obs:
+            # Try alternative key names
+            possible_keys = [
+                f"{self.camera_name}_segmentation",
+                f"{self.camera_name}_image_segmentation",
+                "segmentation_instance",
+            ]
+
+            for key in possible_keys:
+                if key in obs:
+                    seg_key = key
+                    break
+            else:
+                # If no segmentation key found, raise informative error
+                available_keys = [k for k in obs.keys() if 'seg' in k.lower() or self.camera_name in k]
+                raise KeyError(
+                    f"Segmentation key '{seg_key}' not found in observation. "
+                    f"Available keys with segmentation or camera name: {available_keys}. "
+                    f"All keys: {list(obs.keys())}"
+                )
+
+        img = obs[seg_key]
         height = img.shape[0]
         width = img.shape[1]
-        
+
         # Crop to square if requested
         if self.square:
             n_remove = int((width - height)/2)
-            img = img[:,n_remove:-n_remove,:]  
+            img = img[:,n_remove:-n_remove,:]
             img = img.astype(np.uint8)
         return img
 

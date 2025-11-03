@@ -9,3 +9,6 @@ data/processed/*
 *.pth
 outputs/*
 phantom/outputs/*
+
+results
+data
